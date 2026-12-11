@@ -1,10 +1,18 @@
-# OnboardOps — Personal Project
+# OnboardOps — Client Onboarding Operations
 
-OnboardOps is a personal project built to apply and reinforce technical knowledge through a simulated client-onboarding workflow. It combines a React operations console, a FastAPI REST API, local SQLite storage, and a designed n8n workflow for daily reporting.
+OnboardOps explores how a Customer Success team can make client onboarding work visible: track milestones, identify overdue tasks and review a consistent operational snapshot. It is a local prototype built around a simulated workflow. It combines a React operations console, a FastAPI REST API, local SQLite storage, and a designed n8n workflow for daily reporting.
 
 Tasks can be created and updated for each client. The application shows task status, deadlines, onboarding progress, and seven operational metrics. The included n8n workflow is designed to read the API summary, conditionally send a Telegram alert, and record a daily Google Sheets snapshot. Its live integrations have not been executed.
 
 [Operations console](#operations-console) · [Automation](#automation-and-reporting) · [API](#rest-api-overview) · [Validation](#testing-and-validation) · [Run locally](#run-locally)
+
+## Business context
+
+A Customer Success manager needs a reliable view of onboarding work across clients; scattered task tracking can obscure progress and overdue actions. The prototype gives a team a shared *conceptual* task view and an operational summary on a local machine. It does not establish a production outcome or actual multi-user collaboration.
+
+Sales needs a complete handover; Customer Success needs clear milestones and exceptions; an operations lead needs consistent definitions; clients need timely onboarding. The Sales-to-CS handover, ownership, client communications and escalation are proposed processes, not implemented features.
+
+[Business analysis, process diagrams, requirements, traceability and synthetic management report](docs/business-analysis.md).
 
 ## Operations Console
 
@@ -68,7 +76,7 @@ See [automation setup](automation/README.md) for local requirements and private 
 
 | Check | Result in this release |
 | --- | --- |
-| Python / pytest | **37 tests passed** with isolated temporary databases. |
+| Python / pytest | **37 tests passed** with isolated temporary databases on Windows (11 December 2026). |
 | Postman API workflow | **20 requests, 42 assertions passed** against a separate local test database; synthetic records were cleaned up. |
 | Frontend ESLint | `npm run lint` passed. |
 | Frontend production build | `npm run build` passed. |
